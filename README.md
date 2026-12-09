@@ -135,3 +135,8 @@ All Actors in this suite run on lightweight HTTP (no browser overhead), return f
 ## Changelog
 
 - **1.0** (2026-12): first release. State, radius and name modes; employee-size and contact filters; PPE `business-lead`.
+## Privacy, Security & Data Handling
+
+* **Zero external data transmission:** Your input RFCs and company names are **never** sent to third-party servers. The Actor downloads the official public SAT Art. 69-B CSV directly from `sat.gob.mx` and performs all matching locally in memory inside your isolated Apify container.
+* **No data retention by the developer:** Results are written exclusively to your private Apify Dataset. The Actor developer has zero access to your inputs, RFC lists, or execution outputs.
+* **Limited permissions:** Runs with Apify's `Limited permissions` mode (no access to other resources in your Apify account).
