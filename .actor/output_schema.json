@@ -1,0 +1,12 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Mexico INEGI DENUE business leads",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Business leads (dataset items)",
+            "description": "Flat JSON items, one per DENUE establishment, with CLEE, name, razón social, SCIAN activity, employee stratum, address, contact data and coordinates. scraped_at in ISO 8601 UTC-6.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

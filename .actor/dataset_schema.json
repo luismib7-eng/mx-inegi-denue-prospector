@@ -1,0 +1,227 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "clee": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "CLEE",
+                "description": "Clave Única de Establecimiento (INEGI DENUE unique establishment key)."
+            },
+            "establishment_id": {
+                "type": "string",
+                "title": "Establishment ID",
+                "description": "DENUE Id (use with the DENUE Ficha method)."
+            },
+            "business_name": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Business name",
+                "description": "Establishment / trade name (nombre del establecimiento)."
+            },
+            "legal_name": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Legal name",
+                "description": "Razón social (company legal name), null if not published."
+            },
+            "scian_activity": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "SCIAN activity",
+                "description": "SCIAN economic activity class name (Spanish)."
+            },
+            "scian_code": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "SCIAN code",
+                "description": "6-digit SCIAN activity class code taken from the CLEE."
+            },
+            "employee_stratum": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Employee stratum",
+                "description": "Persons employed: 0-5, 6-10, 11-30, 31-50, 51-100, 101-250 or 251+."
+            },
+            "address": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Address",
+                "description": "Street type, street, exterior number and interior number."
+            },
+            "neighborhood": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Neighborhood",
+                "description": "Colonia / asentamiento."
+            },
+            "postal_code": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Postal code",
+                "description": "Código postal (5 digits)."
+            },
+            "city_state": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "City, state",
+                "description": "Locality, municipality and state as published by INEGI."
+            },
+            "phone": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Phone",
+                "description": "Digits only (Mexican 10-digit number when available)."
+            },
+            "email": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Email",
+                "description": "Public business email, lower-case."
+            },
+            "website": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Website",
+                "description": "Public website as published, lower-case."
+            },
+            "latitude": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "title": "Latitude",
+                "description": "WGS84 latitude."
+            },
+            "longitude": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "title": "Longitude",
+                "description": "WGS84 longitude."
+            },
+            "distance_meters": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "title": "Distance (m)",
+                "description": "Distance from the search point (radius mode only)."
+            },
+            "scraped_at": {
+                "type": "string",
+                "title": "Scraped at",
+                "description": "ISO 8601 timestamp, Mexico Central Time (UTC-6)."
+            }
+        },
+        "required": [
+            "clee",
+            "establishment_id",
+            "business_name",
+            "legal_name",
+            "scian_activity",
+            "scian_code",
+            "employee_stratum",
+            "address",
+            "neighborhood",
+            "postal_code",
+            "city_state",
+            "phone",
+            "email",
+            "website",
+            "latitude",
+            "longitude",
+            "distance_meters",
+            "scraped_at"
+        ]
+    },
+    "views": {
+        "overview": {
+            "title": "Business leads",
+            "transformation": {
+                "fields": [
+                    "business_name",
+                    "legal_name",
+                    "scian_activity",
+                    "employee_stratum",
+                    "phone",
+                    "email",
+                    "website",
+                    "address",
+                    "postal_code",
+                    "city_state",
+                    "distance_meters"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "business_name": {
+                        "label": "Business"
+                    },
+                    "legal_name": {
+                        "label": "Razón social"
+                    },
+                    "scian_activity": {
+                        "label": "Activity"
+                    },
+                    "employee_stratum": {
+                        "label": "Employees"
+                    },
+                    "phone": {
+                        "label": "Phone"
+                    },
+                    "email": {
+                        "label": "Email"
+                    },
+                    "website": {
+                        "label": "Website",
+                        "format": "link"
+                    },
+                    "address": {
+                        "label": "Address"
+                    },
+                    "postal_code": {
+                        "label": "CP"
+                    },
+                    "city_state": {
+                        "label": "City, state"
+                    },
+                    "distance_meters": {
+                        "label": "Distance (m)",
+                        "format": "number"
+                    }
+                }
+            }
+        }
+    }
+}

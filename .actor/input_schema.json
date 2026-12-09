@@ -1,0 +1,84 @@
+{
+    "title": "Mexico INEGI DENUE B2B prospector input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "searchMode": {
+            "title": "Search mode",
+            "type": "string",
+            "description": "How to search Mexico's INEGI DENUE business directory. 'state' = activity keyword inside one Mexican state or all Mexico (DENUE BuscarEntidad, paged); 'radius' = activity keyword around a GPS point, up to 5,000 m (DENUE Buscar, results sorted by distance); 'name' = business name or razón social (legal name), e.g. 'OXXO' (DENUE Nombre).",
+            "editor": "select",
+            "enum": ["state", "radius", "name"],
+            "enumTitles": ["By state (entidad federativa)", "By GPS radius", "By business / legal name"],
+            "default": "state"
+        },
+        "keyword": {
+            "title": "Keyword (business activity or name)",
+            "type": "string",
+            "description": "Spanish word(s) describing the business activity (giro), e.g. 'gasolineras', 'inmobiliarias', 'restaurantes', 'despachos', 'farmacias', 'hoteles'. INEGI DENUE matches it against establishment name, razón social, SCIAN activity class, street, colonia, municipality and state. Separate several words with commas. 'todos' = every establishment. In 'name' mode: the business or legal name.",
+            "editor": "textfield",
+            "prefill": "restaurantes",
+            "default": "todos"
+        },
+        "stateCode": {
+            "title": "State code (INEGI clave de entidad 01-32)",
+            "type": "string",
+            "description": "Two-digit INEGI state code used in 'state' and 'name' modes. Examples: 09 = Ciudad de México, 14 = Jalisco, 15 = Estado de México, 19 = Nuevo León, 21 = Puebla, 22 = Querétaro, 11 = Guanajuato. Empty or 00 = all Mexico.",
+            "editor": "textfield",
+            "pattern": "^(|[0-2][0-9]|3[0-2])$",
+            "prefill": "14"
+        },
+        "latitude": {
+            "title": "Latitude (radius mode)",
+            "type": "number",
+            "description": "Center latitude in decimal degrees (WGS84) for 'radius' mode, inside Mexico, e.g. 20.6767 for Guadalajara centro.",
+            "editor": "number"
+        },
+        "longitude": {
+            "title": "Longitude (radius mode)",
+            "type": "number",
+            "description": "Center longitude in decimal degrees (WGS84, negative in Mexico) for 'radius' mode, e.g. -103.3475 for Guadalajara centro.",
+            "editor": "number"
+        },
+        "radiusMeters": {
+            "title": "Radius in meters (radius mode)",
+            "type": "integer",
+            "description": "Search radius around latitude/longitude. INEGI DENUE API maximum is 5,000 m.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 5000,
+            "default": 1000
+        },
+        "employeeSizeFilter": {
+            "title": "Employee size filter (estrato de personal ocupado)",
+            "type": "array",
+            "description": "Keep only establishments in these DENUE employee strata: '0-5', '6-10', '11-30', '31-50', '51-100', '101-250', '251+'. Example for SMB/mid-market prospecting: ['11-30','31-50','51-100']. Empty = all sizes.",
+            "editor": "stringList",
+            "items": { "type": "string" },
+            "default": []
+        },
+        "onlyWithContact": {
+            "title": "Only businesses with contact data",
+            "type": "boolean",
+            "description": "Return only establishments that publish at least one phone, email or website in DENUE. Filtered rows are never charged.",
+            "default": false
+        },
+        "maxResults": {
+            "title": "Max results",
+            "type": "integer",
+            "description": "Maximum business leads returned (= maximum billable 'business-lead' events). The Actor pages the DENUE API automatically in blocks of 50 records.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 100
+        },
+        "inegiToken": {
+            "title": "Your own INEGI DENUE API token (optional)",
+            "type": "string",
+            "description": "Optional. Leave empty to use the Actor's built-in token. Provide your own free INEGI DENUE token (https://www.inegi.org.mx/app/api/denue/tokenVerify/tokenverify.html) to use your own quota. Stored encrypted; never logged.",
+            "editor": "textfield",
+            "isSecret": true
+        }
+    },
+    "required": ["keyword"]
+}

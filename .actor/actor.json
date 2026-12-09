@@ -1,1 +1,16 @@
-
+{
+    "actorSpecification": 1,
+    "name": "mx-inegi-denue-prospector",
+    "title": "Mexico B2B Leads API - INEGI DENUE Business Directory (MCP)",
+    "description": "Find Mexican businesses (B2B leads) in INEGI's official DENUE directory of 5M+ establishments by activity keyword, state or GPS radius. Returns name, razón social, SCIAN activity, employee size, address, phone, email, website and coordinates as flat CRM-ready JSON for AI agents. Pay per business lead.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}
