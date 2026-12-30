@@ -65,7 +65,7 @@ async def main() -> None:
                 if pushed == 0:
                     await Actor.fail(status_message=f"INEGI DENUE API did not answer: {exc}")
                     return
-                await Actor.set_status_message(f"Partial: {pushed} leads before DENUE error: {exc}")
+                await Actor.set_status_message(f"Partial: {pushed} leads before DENUE error: {exc}", is_terminal=True)
                 return
             Actor.log.info("DENUE requests: %d, cache hits: %d.", client.requests_made, client.cache_hits)
 
@@ -75,4 +75,4 @@ async def main() -> None:
             msg = "No DENUE establishments matched (no charge). Try a broader keyword, another state or a larger radius."
         else:
             msg = f"Done: {pushed} business leads from INEGI DENUE."
-        await Actor.set_status_message(msg)
+        await Actor.set_status_message(msg, is_terminal=True)
